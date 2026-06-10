@@ -1,0 +1,60 @@
+{
+  "name": "jobq",
+  "version": "0.1.0",
+  "description": "A distributed job queue built on Postgres: retries, leases, and exactly-once effects",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "jobq": "bin/jobq.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "migrations",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "demo": "npm run build && node dist/demo/run-demo.js",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adamcwade/jobq"
+  },
+  "keywords": [
+    "queue",
+    "job-queue",
+    "postgres",
+    "worker",
+    "background-jobs",
+    "skip-locked",
+    "exactly-once"
+  ],
+  "author": "Adam Wade <adam@inketix.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.8"
+  }
+}
